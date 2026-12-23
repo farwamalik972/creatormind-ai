@@ -1,0 +1,29 @@
+{
+  "name": "creatormind-ai-youtube-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CreatorMind AI - a YouTube content planning and writing assistant",
+  "scripts": {
+    "dev": "concurrently -k \"npm:server:dev\" \"npm:client:dev\"",
+    "server:dev": "node --watch server/index.js",
+    "client:dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "check": "node --check server/index.js && node --check server/generator.js && node --check server/comfyui.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "concurrently": "^9.2.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "vite": "^6.4.1"
+  }
+}
