@@ -1789,7 +1789,7 @@ select {
 }
 .visual-form-panel,
 .visual-results-panel,
-.workflow-setup-panel { min-width: 0; }
+.workflow-setup-panel { min-width: 0; padding: 24px; }
 .visual-form-panel {
   display: flex;
   flex-direction: column;
@@ -2020,3 +2020,9 @@ select {
   .workflow-help { grid-column: auto; }
   .visual-asset-actions { gap: 5px; }
 }
+
+/* Create AI video */
+.video-progress { width: min(260px, 100%); height: 6px; margin: 12px 0; accent-color: var(--purple); }
+.video-result { margin-top: 19px; }
+.video-result video { display: block; max-width: 100%; max-height: 62vh; margin: 0 auto; border-radius: 12px; background: #000; }
+.visual-empty-state .secondary-action { margin-top: 14px; }

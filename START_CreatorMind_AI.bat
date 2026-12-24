@@ -24,8 +24,8 @@ if errorlevel 1 (
   exit /b 1
 )
 
-if not exist "node_modules" (
-  echo Installing project packages for the first run...
+if not exist "node_modules\ffmpeg-static" (
+  echo Installing project packages...
   call npm install
   if errorlevel 1 (
     echo.

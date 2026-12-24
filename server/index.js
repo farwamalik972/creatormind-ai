@@ -3,6 +3,7 @@ import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateLocal, toolLabels } from "./generator.js";
+import { cancelVideoJob, getVideoJob, startVideoJob, validateVideoInput } from "./video.js";
 import { checkComfyUI, ensureCreativeFolders, generateComfyImage, generateComfyVideo, saveVideoWorkflow } from "./comfyui.js";
 
 const app = express();
@@ -343,6 +344,39 @@ app.post("/api/creative/video", async (request, response) => {
   } catch (error) {
     sendCreativeError(response, error, "Video generation failed.");
   }
+});
+
+// ----------------------------------------
+// COMPLETE NARRATED VIDEO: SCRIPT + VOICE + AI VISUALS + CAPTIONS
+// ----------------------------------------
+
+app.post("/api/video", async (request, response) => {
+  try {
+    const input = validateVideoInput(request.body);
+    const groq = providers.groq;
+    if (!groq.apiKey?.trim()) {
+      throw Object.assign(new Error("Add GROQ_API_KEY to your .env file and restart CreatorMind to create videos."), { status: 503 });
+    }
+    if (input.visuals === "clips") await assertComfyReady("video");
+    response.status(202).json(startVideoJob(input, {
+      ...groq,
+      speechModel: process.env.GROQ_SPEECH_MODEL || "canopylabs/orpheus-v1-english",
+    }));
+  } catch (error) {
+    sendCreativeError(response, error, "Could not start the video.");
+  }
+});
+
+app.get("/api/video/:id", (request, response) => {
+  const job = getVideoJob(request.params.id);
+  if (!job) return response.status(404).json({ error: "This video job no longer exists. Please start again." });
+  return response.json(job);
+});
+
+app.delete("/api/video/:id", (request, response) => {
+  const job = cancelVideoJob(request.params.id);
+  if (!job) return response.status(404).json({ error: "This video job no longer exists." });
+  return response.json(job);
 });
 
 // ----------------------------------------
