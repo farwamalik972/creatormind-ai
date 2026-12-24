@@ -11,7 +11,17 @@ CreatorMind AI is a local React + Express workspace for planning YouTube content
 - Complete creator pack.
 - Recent projects saved in your browser.
 
-### AI Visual Studio (new)
+### Create AI video (new)
+Enter a niche and topic and get a finished MP4 with an English voiceover and captions. No GPU or ComfyUI needed.
+
+1. **Script:** Groq writes the script and one visual prompt per scene.
+2. **Voice:** Groq text-to-speech (`canopylabs/orpheus-v1-english`) uses the same `GROQ_API_KEY`. If Groq reports that the model needs terms accepted, open the model once in the [Groq console](https://console.groq.com/playground?model=canopylabs/orpheus-v1-english) and accept them.
+3. **Visuals:** AI images from [Pollinations](https://pollinations.ai) with slow camera motion. Its free service needs no key but allows about one image every 45 seconds, so a 45-second video takes around 4 minutes. Images carry a small pollinations.ai mark. Visual prompts are sent to this service, so keep private details out of your topic.
+4. **Editing:** FFmpeg (installed by `npm install`) joins scenes, voice and captions. Set `FFMPEG_PATH` to use your own copy.
+
+Choose **AI video clips** under Visuals to use real moving clips from your own ComfyUI video workflow instead of images (see section 5). Groq free-tier limits also apply; CreatorMind waits out short limits and shows an error for daily ones.
+
+### AI Visual Studio
 - **AI image:** enter a topic or idea, choose a niche, audience, style and aspect ratio, then render images through your local ComfyUI server.
 - **YouTube thumbnail:** enter a topic/niche and optional headline. Groq writes the visual prompt, ComfyUI renders the image, and CreatorMind adds the headline as real text after rendering. Download a 1280 × 720 PNG.
 - **AI video:** Groq prepares a video prompt and submits it to your local ComfyUI video workflow. The workflow must match the video model and custom nodes installed in your ComfyUI setup.
@@ -147,6 +157,7 @@ The final workflow must expose a video output that ComfyUI records as a video or
 CreatorMind-AI/
 ├── server/
 │   ├── index.js           # Groq text/prompt APIs and Express server
+│   ├── video.js           # Script, voice, visuals and captions to MP4
 │   ├── generator.js       # Existing local content templates
 │   └── comfyui.js         # Local ComfyUI workflow queue, polling and media retrieval
 ├── src/

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import VideoMaker from "./VideoMaker.jsx";
 import VisualStudio from "./VisualStudio.jsx";
 
 const TOOLS = [
@@ -341,6 +342,13 @@ function App() {
             <span className="nav-arrow">›</span>
           </button>
           <button
+            className={`nav-item ${activeNav === "video" ? "active" : ""}`}
+            onClick={() => setActiveNav("video")}
+          >
+            <span className="nav-icon">▶</span> Create AI video
+            <span className="nav-arrow">›</span>
+          </button>
+          <button
             className={`nav-item ${activeNav === "visual" ? "active" : ""}`}
             onClick={() => setActiveNav("visual")}
           >
@@ -404,7 +412,7 @@ function App() {
           <div className="breadcrumb">
             <span>Workspace</span>
             <b>/</b>
-            <strong>{activeNav === "visual" ? "AI Visual Studio" : activeNav === "history" ? "Recent projects" : "Content studio"}</strong>
+            <strong>{activeNav === "video" ? "Create AI video" : activeNav === "visual" ? "AI Visual Studio" : activeNav === "history" ? "Recent projects" : "Content studio"}</strong>
           </div>
           <div className="topbar-right">
             <div
@@ -431,7 +439,9 @@ function App() {
         </header>
 
         <div className="page-content">
-          {activeNav === "visual" ? (
+          {activeNav === "video" ? (
+            <VideoMaker />
+          ) : activeNav === "visual" ? (
             <VisualStudio />
           ) : (
             <>
